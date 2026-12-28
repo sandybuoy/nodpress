@@ -52,7 +52,18 @@ There are no dates yet. Each step lands when it's ready.
 
 ## What it's built with
 
-Python, FastAPI, HTMX and LangGraph for the agents and the private dashboard. Postgres for the posts and the rules. Astro for a fast site that readers can use without JavaScript. The agents run on Claude today.
+This is what the private version runs on today.
+
+| Part | Built with |
+|---|---|
+| **Agents** | Python, LangGraph and the Claude API |
+| **Private dashboard** | FastAPI and HTMX, in Docker on Google Cloud Run, behind Google sign-in |
+| **Database** | Neon Postgres, with plain SQL migrations and a separate limited login for each job |
+| **Website** | Astro, as static pages on Cloudflare Workers. Readers don't need JavaScript |
+| **Pictures and backups** | Cloudflare R2 |
+| **Tests and releases** | GitHub Actions. It runs more than 500 tests, deploys to Google Cloud with no stored Google keys, and restores a fresh backup every week to prove it works |
+
+The dashboard and agents switch off when nobody is using them.
 
 ## Follow along
 
